@@ -109,6 +109,31 @@
   }
   a.primary:hover { background: linear-gradient(180deg, rgba(240,182,74,0.30), rgba(240,182,74,0.16)); border-color: rgba(240,182,74,0.8); }
   a.primary .note { color: #f3cd87; }
+  .quotes {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  blockquote {
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   footer {
     margin-top: 34px;
     color: var(--muted);
@@ -118,6 +143,7 @@
     letter-spacing: 0.3px;
   }
   footer a { color: var(--muted); }
+  .quotes cite a { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -141,6 +167,17 @@
       Free score <span class="note">· open cadenza</span>
     </a>
   </nav>
+
+  <section class="quotes">
+    <blockquote>
+      &ldquo;Astra Perdita is different from anything else I&rsquo;ve heard or reviewed, and I&rsquo;m very grateful for the experience.&rdquo;
+      <cite>Kathy Parsons, <a href="https://mainlypiano.com/reviews/mark-robert-henderson-astra-perdita">MainlyPiano</a></cite>
+    </blockquote>
+    <blockquote>
+      &ldquo;It captured the essence of this story and the period.&rdquo;
+      <cite>Anatoly Zak, <a href="https://www.russianspaceweb.com/">RussianSpaceWeb</a></cite>
+    </blockquote>
+  </section>
 
   <footer>
     Piano: Roxana Frizzi &nbsp;·&nbsp; Recorded &amp; mixed by Kyle Rasmussen<br>
