@@ -144,10 +144,34 @@
   }
   footer a { color: var(--muted); }
   .quotes cite a { color: var(--muted); }
+  @media (min-width: 880px) {
+    body { align-items: center; padding: 56px 40px; }
+    main {
+      max-width: 940px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      grid-template-areas: "album quotes" "foot quotes";
+      column-gap: 64px;
+    }
+    .album { grid-area: album; }
+    footer { grid-area: foot; }
+    .quotes {
+      grid-area: quotes;
+      align-self: center;
+      margin-top: 0;
+      padding: 0 0 0 48px;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+      gap: 34px;
+      text-align: left;
+    }
+    blockquote { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
 <main>
+  <div class="album">
   <img class="cover" src="cover.jpg" alt="Astra Perdita album cover: a watercolor of deep blues and a warm streak of light.">
   <h1>Astra Perdita</h1>
   <p class="subtitle">Four Piano Vignettes for Those Lost Exploring the Stars</p>
@@ -165,6 +189,7 @@
       Free score <span class="note">· open cadenza</span>
     </a>
   </nav>
+  </div>
 
   <section class="quotes">
     <blockquote>
@@ -174,6 +199,14 @@
     <blockquote>
       &ldquo;It captured the essence of this story and the period.&rdquo;
       <cite>Anatoly Zak, <a href="https://www.russianspaceweb.com/">RussianSpaceWeb</a></cite>
+    </blockquote>
+    <blockquote>
+      &ldquo;Unsettled and inscrutable disquiet.&rdquo;
+      <cite>Asif Siddiqi, <a href="https://asifsiddiqi.com/">historian of spaceflight</a></cite>
+    </blockquote>
+    <blockquote>
+      &ldquo;Hauntingly lovely; a deeply emotional work.&rdquo;
+      <cite>Jeff Giles, <a href="https://app.harmonic.fm/albums/astra-perdita">Harmonic</a></cite>
     </blockquote>
   </section>
 
