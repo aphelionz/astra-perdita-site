@@ -284,11 +284,17 @@
     try {
       const response = await fetch(signup.action, { method: "POST", body: new FormData(signup) });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error("not accepted");
-      signup.reset();
-      result.textContent = "Almost there. Check your email and click the link to confirm.";
-    } catch {
-      result.textContent = "That didn\u2019t go through. Please check the address and try again.";
+      if (data.success) {
+        signup.reset();
+        result.textContent = "Almost there. Check your email and click the link to confirm.";
+      } else if (data.errors?.fields?.email) {
+        result.textContent = "That email address doesn\u2019t look right. Please check it and try again.";
+      } else {
+        throw new Error("Sign-up not accepted: " + JSON.stringify(data));
+      }
+    } catch (error) {
+      console.error(error);
+      result.textContent = "Something went wrong, and it isn\u2019t your address. Please try again later.";
     } finally {
       button.disabled = false;
     }
