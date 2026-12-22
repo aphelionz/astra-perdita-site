@@ -84,6 +84,8 @@
     font-family: system-ui, sans-serif;
   }
   .links { display: flex; flex-direction: column; gap: 11px; }
+  .links .pair { display: flex; flex-wrap: wrap; gap: 11px; }
+  .links .pair .link { flex: 1 1 140px; }
   a.link {
     display: flex;
     align-items: center;
@@ -225,9 +227,10 @@
     <a class="link" href="https://app.harmonic.fm/albums/astra-perdita">
       Harmonic <span class="note">· special edition</span>
     </a>
-    <a class="link" href="https://imslp.org/wiki/Astra_Perdita_(Four_Piano_Vignettes_for_Those_Lost_Exploring_the_Stars)_(Henderson,_Mark_Robert)">
-      Free score <span class="note">· open cadenza</span>
-    </a>
+    <div class="pair">
+      <a class="link" href="/astra-perdita-score.pdf" download>Free score</a>
+      <a class="link" href="https://imslp.org/wiki/Astra_Perdita_(Four_Piano_Vignettes_for_Those_Lost_Exploring_the_Stars)_(Henderson,_Mark_Robert)">Also on IMSLP</a>
+    </div>
   </nav>
 
   <form class="signup" action="https://assets.mailerlite.com/jsonp/2882805/forms/207571712304219511/subscribe" method="post">
