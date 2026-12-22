@@ -109,6 +109,46 @@
   }
   a.primary:hover { background: linear-gradient(180deg, rgba(240,182,74,0.30), rgba(240,182,74,0.16)); border-color: rgba(240,182,74,0.8); }
   a.primary .note { color: #f3cd87; }
+  .signup {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .signup h2 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+  .signup p {
+    margin: 0 auto 16px;
+    max-width: 26em;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .signup .row { display: flex; flex-wrap: wrap; gap: 9px; }
+  .signup input[type="email"] {
+    flex: 1 1 190px;
+    min-width: 0;
+    padding: 13px 15px;
+    border-radius: 11px;
+    border: 1px solid rgba(155, 184, 207, 0.45);
+    background: rgba(0, 0, 0, 0.22);
+    color: var(--ink);
+    font: 16px system-ui, sans-serif;
+  }
+  .signup input::placeholder { color: var(--muted); }
+  .signup button {
+    flex: 1 0 auto;
+    padding: 13px 18px;
+    border-radius: 11px;
+    border: 1px solid rgba(240, 182, 74, 0.55);
+    background: rgba(240, 182, 74, 0.16);
+    color: var(--ink);
+    font: 500 15.5px system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .signup button:hover { background: rgba(240, 182, 74, 0.28); }
+  .signup .result { margin: 14px auto 0; color: var(--ink); }
+  .signup .result:empty { display: none; }
+  .signup :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .quotes {
     margin-top: 34px;
     padding-top: 26px;
@@ -189,6 +229,19 @@
       Free score <span class="note">· open cadenza</span>
     </a>
   </nav>
+
+  <form class="signup" action="https://assets.mailerlite.com/jsonp/2882805/forms/207571712304219511/subscribe" method="post">
+    <h2>Want news about the open cadenza?</h2>
+    <p id="signup-note">Leave your email and I&rsquo;ll write when there&rsquo;s something to tell. A few notes a year, and you can leave any time.</p>
+    <div class="row">
+      <label class="sr" for="signup-email">Email address</label>
+      <input id="signup-email" type="email" name="fields[email]" placeholder="you@example.com" autocomplete="email" aria-describedby="signup-note" required>
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
+      <button type="submit">Keep me posted</button>
+    </div>
+    <p class="result" role="status"></p>
+  </form>
   </div>
 
   <section class="quotes">
@@ -221,5 +274,25 @@
     &copy; 2023 Clever Little Rodents
   </footer>
 </main>
+<script>
+  const signup = document.querySelector(".signup");
+  signup.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const result = signup.querySelector(".result");
+    const button = signup.querySelector("button");
+    button.disabled = true;
+    try {
+      const response = await fetch(signup.action, { method: "POST", body: new FormData(signup) });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error("not accepted");
+      signup.reset();
+      result.textContent = "Almost there. Check your email and click the link to confirm.";
+    } catch {
+      result.textContent = "That didn\u2019t go through. Please check the address and try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
