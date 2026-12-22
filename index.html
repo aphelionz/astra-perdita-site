@@ -286,7 +286,7 @@
       const data = await response.json();
       if (data.success) {
         signup.reset();
-        result.textContent = "Almost there. Check your email and click the link to confirm.";
+        result.textContent = "One more step. I just sent you an email. Click the link in it and I\u2019ll show you where the empty spot in the score is.";
       } else if (data.errors?.fields?.email) {
         result.textContent = "That email address doesn\u2019t look right. Please check it and try again.";
       } else {

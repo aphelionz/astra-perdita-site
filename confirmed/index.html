@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The empty spot · Astra Perdita</title>
+<link rel="icon" href="/cover.jpg">
+<style>
+  :root {
+    --bg: #0a1626;
+    --bg2: #06101d;
+    --ink: #eaf4fb;
+    --muted: #9bb8cf;
+    --line: rgba(155, 184, 207, 0.18);
+    --card: rgba(255, 255, 255, 0.04);
+    --card-hover: rgba(255, 255, 255, 0.09);
+    --amber: #f0b64a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(120% 80% at 50% -10%, #16314c 0%, var(--bg) 42%, var(--bg2) 100%);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 22px 56px;
+  }
+  main {
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+  }
+  .cover {
+    width: 168px;
+    height: 168px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line);
+    margin: 4px auto 26px;
+    display: block;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  a.link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 18px;
+    border-radius: 11px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, sans-serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: background 140ms ease, transform 140ms ease, border-color 140ms ease;
+  }
+  a.link:hover { background: var(--card-hover); transform: translateY(-1px); border-color: rgba(155,184,207,0.35); }
+  a.link .note { color: var(--muted); font-size: 13px; font-weight: 400; }
+  a.primary {
+    background: linear-gradient(180deg, rgba(240,182,74,0.20), rgba(240,182,74,0.10));
+    border-color: rgba(240,182,74,0.55);
+  }
+  a.primary:hover { background: linear-gradient(180deg, rgba(240,182,74,0.30), rgba(240,182,74,0.16)); border-color: rgba(240,182,74,0.8); }
+  a.primary .note { color: #f3cd87; }
+  a.link:focus-visible, footer a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  p { font-size: 17px; line-height: 1.6; margin: 0 0 24px; }
+  ol {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 28px;
+    padding: 26px 0 2px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  li { counter-increment: step; position: relative; padding-left: 40px; margin-bottom: 24px; }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--amber);
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  li p { margin: 0 0 12px; }
+  li p:last-child { margin-bottom: 0; }
+  footer {
+    margin-top: 34px;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.7;
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.3px;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <img class="cover" src="/cover.jpg" alt="Astra Perdita album cover: a watercolor of deep blues and a warm streak of light.">
+  <h1>You’re in. Now go find the empty spot.</h1>
+  <p>It’s in the last piece, Columbia, one bar before the end. There’s a chord and the word “Cadenza”. I left the rest blank on purpose, for you.</p>
+  <ol>
+    <li>
+      <p>Download the score. It’s free, and the empty spot is bar 84, on page 12 of the PDF.</p>
+      <a class="link primary" href="/astra-perdita-score.pdf" download>Download the score <span class="note">· PDF</span></a>
+    </li>
+    <li>
+      <p>Listen to Roxana Frizzi play the cadenza I wrote. It’s on the next page of the score if you want to follow along.</p>
+      <a class="link" href="https://markroberthenderson.bandcamp.com/album/astra-perdita-four-piano-vignettes-for-those-lost-exploring-the-stars">Listen on Bandcamp</a>
+    </li>
+    <li>
+      <p>Sit down at whatever piano you have and fill the gap. Write it out or make it up as you go. You can’t play a wrong note.</p>
+    </li>
+  </ol>
+  <p>Film it on your phone if you can, and hang on to it. I’ll write when there’s something to tell.</p>
+  <footer>Mark Robert Henderson · <a href="/">astraperdita.com</a></footer>
+</main>
+</body>
+</html>
