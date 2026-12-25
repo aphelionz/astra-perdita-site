@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astra Perdita · Mark Robert Henderson</title>
-<meta name="description" content="Astra Perdita: Four Piano Vignettes for Those Lost Exploring the Stars. A solo-piano album by Mark Robert Henderson.">
+<meta name="description" content="Astra Perdita: Four Piano Vignettes for Those Lost Exploring the Stars. A solo-piano album by Mark Robert Henderson, played by Roxana Frizzi.">
 <meta property="og:title" content="Astra Perdita · Mark Robert Henderson">
-<meta property="og:description" content="Four Piano Vignettes for Those Lost Exploring the Stars: Soyuz 1, Soyuz 11, Challenger, Columbia.">
+<meta property="og:description" content="Four Piano Vignettes for Those Lost Exploring the Stars: Soyuz 1, Soyuz 11, Challenger, Columbia. Played by Roxana Frizzi.">
 <meta property="og:image" content="https://astraperdita.com/cover.jpg">
 <meta property="og:type" content="music.album">
 <meta property="og:url" content="https://astraperdita.com/">
@@ -45,11 +45,40 @@
     width: 232px;
     height: 232px;
     border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line);
+    margin: 4px auto 26px;
+    display: block;
+    position: relative;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
     object-fit: cover;
+    display: block;
+  }
+  .cover svg {
+    position: absolute;
+    top: calc(50% - 32px);
+    left: calc(50% - 32px);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(6, 16, 29, 0.72);
+    border: 1px solid rgba(234, 244, 251, 0.55);
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  .cover:hover svg { background: rgba(6, 16, 29, 0.9); border-color: var(--amber); }
+  .player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 14px;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line);
     margin: 4px auto 26px;
     display: block;
   }
+  .cover:focus-visible, .artist a:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
   h1 {
     font-size: 34px;
     letter-spacing: 0.5px;
@@ -72,7 +101,14 @@
     margin: 0 0 18px;
     font-family: system-ui, sans-serif;
     font-weight: 500;
+    line-height: 2;
   }
+  .artist a {
+    color: inherit;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 5px;
+  }
+  .artist a:hover { color: var(--amber); }
   .crews {
     color: var(--muted);
     font-size: 12.5px;
@@ -214,10 +250,14 @@
 <body>
 <main>
   <div class="album">
-  <img class="cover" src="cover.jpg" alt="Astra Perdita album cover: a watercolor of deep blues and a warm streak of light.">
+  <a class="cover" href="https://www.youtube.com/watch?v=3oxlWEAoqBs">
+    <img src="cover.jpg" alt="Astra Perdita album cover: a watercolor of deep blues and a warm streak of light.">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 20v24l20-12z" fill="#eaf4fb"/></svg>
+    <span class="sr">Play the full program</span>
+  </a>
   <h1>Astra Perdita</h1>
   <p class="subtitle">Four Piano Vignettes for Those Lost Exploring the Stars</p>
-  <p class="artist">Mark Robert Henderson</p>
+  <p class="artist">Mark Robert Henderson<br><a href="https://www.roxanafrizzi.com/">Roxana Frizzi</a>, piano</p>
   <p class="crews">Soyuz&nbsp;1 &nbsp;·&nbsp; Soyuz&nbsp;11 &nbsp;·&nbsp; Challenger &nbsp;·&nbsp; Columbia</p>
 
   <nav class="links">
@@ -271,13 +311,27 @@
   </section>
 
   <footer>
-    Piano: Roxana Frizzi &nbsp;·&nbsp; Recorded &amp; mixed by Kyle Rasmussen<br>
+    Piano: <a href="https://www.roxanafrizzi.com/">Roxana Frizzi</a> &nbsp;·&nbsp; Recorded &amp; mixed by Kyle Rasmussen<br>
     Mastered by Nicholas Zampiello at New Alliance East &nbsp;·&nbsp; Artwork: Scott Henderson<br>
     See also: <a href="https://theintelligencecommunity.art/">theintelligencecommunity.art</a> &nbsp;·&nbsp; <a href="https://themidnightzone.art/">themidnightzone.art</a><br>
     &copy; 2026 Clever Little Rodents
   </footer>
 </main>
 <script>
+  const cover = document.querySelector(".cover");
+  cover.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement("iframe");
+    player.className = "player";
+    player.title = "Astra Perdita, the full program, played by Roxana Frizzi";
+    player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.src = "https://www.youtube-nocookie.com/embed/3oxlWEAoqBs?autoplay=1&playsinline=1&rel=0";
+    cover.replaceWith(player);
+    player.focus();
+  });
+
   const signup = document.querySelector(".signup");
   signup.addEventListener("submit", async (event) => {
     event.preventDefault();
